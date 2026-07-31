@@ -45,4 +45,10 @@ userController.post('/login', isGuest, async (req, res) => {
     }
 });
 
+userController.get('/logout', isAuthenticated, (req, res) => {
+    res.clearCookie('auth_token');
+    res.status(200).json({ message: 'Logged out successfully' });
+    // res.redirect('/');
+});
+
 export default userController;

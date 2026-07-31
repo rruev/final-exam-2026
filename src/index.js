@@ -3,6 +3,7 @@ import { engine } from 'express-handlebars';
 import cookieParser from 'cookie-parser';
 
 import router from './routes.js';
+import { authMiddleware } from './midlewares/auth.midleware.js';
 
 const app = express();
 
@@ -24,6 +25,7 @@ app.use(cookieParser());
 app.use(express.urlencoded());
 app.use(express.json());
 
+app.use(authMiddleware);
 app.use(router);
 
 const PORT = process.env.PORT || 3000;
