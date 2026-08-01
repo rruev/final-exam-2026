@@ -10,7 +10,7 @@ export const authMiddleware = (req, res, next) => {
     try {
         const decodedToken = verifyToken(token);
         req.user = decodedToken;
-        req.locals.user = decodedToken;
+        res.locals.user = decodedToken;
     } catch (err) {
         res.clearCookie("auth_token");
         return res.redirect('/user/login');

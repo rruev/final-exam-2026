@@ -20,10 +20,10 @@ userController.post('/register', isGuest, async (req, res) => {
         const token = generateAuthToken(user);
         res.cookie('auth_token', token, { httpOnly: true });
 
-        res.status(201).json({ user, token });
+        res.redirect('/');
     } catch (err) {
         const errorMessage = getErrorMessage(err);
-        res.status(400).json({ message: errorMessage });
+        res.status(400).render('auth/register', { error: errorMessage, data: req.body });
     }
 });
 
@@ -38,17 +38,16 @@ userController.post('/login', isGuest, async (req, res) => {
         const token = generateAuthToken(user);
         res.cookie('auth_token', token, { httpOnly: true });
 
-        res.status(200).json({ user, token });
+        res.redirect('/');
     } catch (err) {
         const errorMessage = getErrorMessage(err);
-        res.status(400).json({ message: errorMessage });
+        res.status(400).render('auth/login', { error: errorMessage, data: req.body });
     }
 });
 
 userController.get('/logout', isAuthenticated, (req, res) => {
     res.clearCookie('auth_token');
-    res.status(200).json({ message: 'Logged out successfully' });
-    // res.redirect('/');
+    res.redirect('/');
 });
 
 export default userController;

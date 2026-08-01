@@ -2,7 +2,7 @@ import jwt from 'jsonwebtoken';
 
 export const generateAuthToken = (user) => {
     const payload = {
-        id: user._id,
+        id: user.id,
         email: user.email,
     };
 

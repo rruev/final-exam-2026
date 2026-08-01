@@ -12,6 +12,7 @@ export const getErrorMessage = (error) => {
             return 'A database error occurred.';
         }
     } else {
+        console.log('Unknown error:', error);
         return error.message || 'An unknown error occurred.';
     }
 };

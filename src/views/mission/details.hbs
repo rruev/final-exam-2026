@@ -1,0 +1,62 @@
+<main class="details-page">
+  <div class="glass-card" id="details-wrapper">
+    <p id="details-title">🚀 {{mission.name}}</p>
+    <div class="details-content">
+      <div id="img-wrapper">
+      <img src="{{mission.imageUrl}}" alt="Mars Alpha" />
+        <div style="margin-top:12px;"><span class="badge badge-active">{{mission.destination}}</span></div>
+      </div>
+      <div id="info-wrapper">
+        <div class="detail-row">
+          <div class="detail-field">
+            <div class="detail-field-label">Destination</div>
+            <div class="detail-field-value" id="details-destination">{{mission.destination}}</div>
+          </div>
+          <div class="detail-field">
+            <div class="detail-field-label">Mission Type</div>
+            <div class="detail-field-value" id="details-type">{{mission.type}}</div>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-field">
+            <div class="detail-field-label">Crew Members</div>
+            <div class="detail-field-value" id="details-crew">{{mission.crew}}</div>
+          </div>
+          <div class="detail-field">
+            <div class="detail-field-label">Launch Date</div>
+            <div class="detail-field-value" id="details-launch">{{mission.launchDate}}</div>
+          </div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-field">
+            <div class="detail-field-label">Duration</div>
+            <div class="detail-field-value" id="details-duration">{{mission.duration}}</div>
+          </div>
+          <div class="detail-field">
+            <div class="detail-field-label">Added by</div>
+            <div class="detail-field-value" id="details-owner">{{mission.owner.email}}</div>
+          </div>
+        </div>
+        <div class="detail-field" style="margin-bottom:16px;">
+          <div class="detail-field-label">Supporters</div>
+          <div class="detail-field-value">{{mission.supportList.length}} commanders</div>
+        </div>
+        <div class="detail-desc" id="details-description">
+          {{mission.description}}
+        </div>
+      </div>
+    </div>
+    <div id="action-buttons">
+      {{#if user}}
+      {{#if isOwner}}
+      <a href="/missions/edit/{{mission.id}}" id="edit-btn">✏️ Edit Mission</a>
+      <a href="/missions/delete/{{mission.id}}" id="delete-btn">🗑️ Abort Mission</a>
+      {{else if isSupporter}}
+      <p id="already-liked">⭐ You've already supported this mission!</p>
+      {{else}}
+      <a href="/missions/support/{{mission.id}}" id="like-btn">⭐ Support Mission</a>
+      {{/if}}
+      {{/if}}
+    </div>
+  </div>
+</main>

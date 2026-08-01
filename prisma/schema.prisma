@@ -13,25 +13,32 @@ datasource db {
 }
 
 model User {
-  id        String    @id @default(cuid())
-  email     String    @unique
+  id        String   @id @default(cuid())
+  email     String   @unique
   password  String
-  createdAt DateTime  @default(now())
+  createdAt DateTime @default(now())
 
-  products  Product[]
+  products        Mission[]
+  supportMissions Mission[] @relation("SupportMissions")
 
   @@map("users")
 }
 
-model Product {
+model Mission {
   id          String   @id @default(cuid())
   userId      String
   name        String
+  type        String
+  destination String
+  imageUrl    String
+  crew        Int
+  launchDate  String
+  duration    String
   description String
-  price       Float
   createdAt   DateTime @default(now())
 
-  user User @relation(fields: [userId], references: [id])
+  owner      User   @relation(fields: [userId], references: [id])
+  supportList User[] @relation("SupportMissions")
 
-  @@map("products")
+  @@map("missions")
 }
